@@ -63,10 +63,13 @@ h1 {
   gap: var(--gap);
 }
 
-/* Every button starts from zero width and takes an equal share of the row. */
+/* Every button starts from zero width and takes an equal share of the row.
+   Padding is zeroed because a flex item cannot shrink below its own padding,
+   and the browser's default button padding would quietly replace the zero starting width. */
 button {
   flex: 1 1 0;
   height: 60px;
+  padding: 0;
   border: none;
   border-radius: 10px;
   background-color: #2b3340;
