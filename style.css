@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --gap: 10px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  font-family: system-ui, sans-serif;
+  background-color: #14181f;
+  color: #e8ecf1;
+}
+
+h1 {
+  margin: 0;
+}
+
+#calculator {
+  width: min(100%, 340px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  border-radius: 16px;
+  background-color: #1d232d;
+}
+
+#screen {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  border-radius: 10px;
+  background-color: #0e1116;
+  overflow: hidden;
+}
+
+#expression {
+  min-height: 1.2em;
+  font-size: 0.95rem;
+  color: #8b97a8;
+}
+
+#display {
+  min-height: 1.2em;
+  font-size: 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  gap: var(--gap);
+}
+
+/* Every button starts from zero width and takes an equal share of the row. */
+button {
+  flex: 1 1 0;
+  height: 60px;
+  border: none;
+  border-radius: 10px;
+  background-color: #2b3340;
+  color: #e8ecf1;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.1s, transform 0.1s;
+}
+
+button:hover {
+  filter: brightness(1.25);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* A wide button covers its own share plus the gaps it swallows.
+   Starting from that gap width keeps the columns lined up with the rows of four. */
+.triple {
+  flex: 3 1 calc(var(--gap) * 2);
+}
+
+.function {
+  background-color: #6b7686;
+}
+
+.operator {
+  background-color: #3a6f8f;
+}
+
+.equals {
+  background-color: #4fd1a5;
+  color: #14181f;
+}
