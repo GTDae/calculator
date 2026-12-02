@@ -175,6 +175,8 @@ function pressEquals() {
   const hasResult = evaluate();
   if (!hasResult) return;
   resultShown = true;
+  // Refresh again now that the flag is set, so the point button is live for the next number.
+  updateDisplay();
 }
 
 function clearAll() {
