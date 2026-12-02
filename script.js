@@ -44,6 +44,7 @@ function operate(operator, firstNumber, secondNumber) {
 const MAX_DIGITS = 12;
 const MAX_DECIMALS = 6;
 const EXPONENT_DECIMALS = 5;
+const DIVIDE_BY_ZERO_MESSAGE = "Dividing by zero? Nice try.";
 
 // The symbols shown on screen for each operator.
 const OPERATOR_SYMBOLS = {
@@ -94,7 +95,8 @@ function chooseOperator(newOperator) {
     firstNumber = "0";
   }
   if (operator !== null && secondNumber !== "") {
-    evaluate();
+    const hasResult = evaluate();
+    if (!hasResult) return;
   }
   // Choosing an operator after a result keeps the result as the first number.
   resultShown = false;
@@ -117,19 +119,36 @@ function formatResult(result) {
 }
 
 // The result becomes the new first number, ready for the next calculation.
+// Returns true when a result was produced and false when the calculation was refused.
 function evaluate() {
+  if (operator === "/" && Number(secondNumber) === 0) {
+    showDivideByZero();
+    return false;
+  }
+
   const result = operate(operator, Number(firstNumber), Number(secondNumber));
   firstNumber = formatResult(result);
   operator = null;
   secondNumber = "";
   updateDisplay();
+  return true;
+}
+
+// JavaScript does not crash on a divide by zero. It quietly returns Infinity,
+// which would then poison every calculation after it. So the calculator refuses,
+// wipes its state and shows a message until the next button press.
+function showDivideByZero() {
+  clearAll();
+  display.textContent = DIVIDE_BY_ZERO_MESSAGE;
+  display.classList.add("message");
 }
 
 // Equals only does something when there is a full calculation waiting.
 // Pressing it early, with a number missing or no operator chosen, is ignored.
 function pressEquals() {
   if (operator === null || secondNumber === "") return;
-  evaluate();
+  const hasResult = evaluate();
+  if (!hasResult) return;
   resultShown = true;
 }
 
@@ -144,6 +163,7 @@ function clearAll() {
 // The big line shows the number being typed. The small line above it shows
 // the first number and the operator once an operator has been chosen.
 function updateDisplay() {
+  display.classList.remove("message");
   const currentNumber = secondNumber !== "" ? secondNumber : firstNumber;
   display.textContent = currentNumber === "" ? "0" : currentNumber;
   expression.textContent =
