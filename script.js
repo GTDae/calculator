@@ -98,6 +98,13 @@ function evaluate() {
   updateDisplay();
 }
 
+// Equals only does something when there is a full calculation waiting.
+// Pressing it early, with a number missing or no operator chosen, is ignored.
+function pressEquals() {
+  if (operator === null || secondNumber === "") return;
+  evaluate();
+}
+
 function clearAll() {
   firstNumber = "";
   operator = null;
@@ -122,5 +129,5 @@ operatorButtons.forEach((button) => {
   button.addEventListener("click", () => chooseOperator(button.dataset.operator));
 });
 
-equalsButton.addEventListener("click", evaluate);
+equalsButton.addEventListener("click", pressEquals);
 clearButton.addEventListener("click", clearAll);
