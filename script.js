@@ -42,6 +42,8 @@ function operate(operator, firstNumber, secondNumber) {
 }
 
 const MAX_DIGITS = 12;
+const MAX_DECIMALS = 6;
+const EXPONENT_DECIMALS = 5;
 
 // The symbols shown on screen for each operator.
 const OPERATOR_SYMBOLS = {
@@ -100,10 +102,24 @@ function chooseOperator(newOperator) {
   updateDisplay();
 }
 
+// Keeps a result short enough for the display.
+// The more digits sit in front of the decimal point, the fewer decimals are kept.
+// toFixed rounds to that many decimals and Number() then drops any trailing zeros.
+// A number too big for the display switches to exponent form, like 1.5e+20.
+function formatResult(result) {
+  if (Math.abs(result) >= 10 ** MAX_DIGITS) {
+    return result.toExponential(EXPONENT_DECIMALS);
+  }
+
+  const integerDigits = String(Math.trunc(Math.abs(result))).length;
+  const decimals = Math.min(MAX_DECIMALS, MAX_DIGITS - integerDigits);
+  return String(Number(result.toFixed(decimals)));
+}
+
 // The result becomes the new first number, ready for the next calculation.
 function evaluate() {
   const result = operate(operator, Number(firstNumber), Number(secondNumber));
-  firstNumber = String(result);
+  firstNumber = formatResult(result);
   operator = null;
   secondNumber = "";
   updateDisplay();
