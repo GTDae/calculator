@@ -21,6 +21,10 @@ let firstNumber = "";
 let operator = null;
 let secondNumber = "";
 
+// True straight after equals. The next digit then starts a new calculation
+// instead of being added to the end of the result.
+let resultShown = false;
+
 // operate picks the matching maths function for an operator.
 function operate(operator, firstNumber, secondNumber) {
   switch (operator) {
@@ -66,6 +70,11 @@ function appendDigit(currentNumber, digit) {
 // Before an operator is chosen the digits belong to the first number.
 // After that they belong to the second.
 function inputDigit(digit) {
+  if (resultShown) {
+    firstNumber = "";
+    resultShown = false;
+  }
+
   if (operator === null) {
     firstNumber = appendDigit(firstNumber, digit);
   } else {
@@ -85,6 +94,8 @@ function chooseOperator(newOperator) {
   if (operator !== null && secondNumber !== "") {
     evaluate();
   }
+  // Choosing an operator after a result keeps the result as the first number.
+  resultShown = false;
   operator = newOperator;
   updateDisplay();
 }
@@ -103,12 +114,14 @@ function evaluate() {
 function pressEquals() {
   if (operator === null || secondNumber === "") return;
   evaluate();
+  resultShown = true;
 }
 
 function clearAll() {
   firstNumber = "";
   operator = null;
   secondNumber = "";
+  resultShown = false;
   updateDisplay();
 }
 
