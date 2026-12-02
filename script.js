@@ -20,3 +20,19 @@ function divide(firstNumber, secondNumber) {
 let firstNumber = "";
 let operator = null;
 let secondNumber = "";
+
+// operate picks the matching maths function for an operator.
+function operate(operator, firstNumber, secondNumber) {
+  switch (operator) {
+    case "+":
+      return add(firstNumber, secondNumber);
+    case "-":
+      return subtract(firstNumber, secondNumber);
+    case "*":
+      return multiply(firstNumber, secondNumber);
+    case "/":
+      return divide(firstNumber, secondNumber);
+    default:
+      return null;
+  }
+}
