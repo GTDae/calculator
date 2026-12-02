@@ -228,3 +228,34 @@ equalsButton.addEventListener("click", pressEquals);
 clearButton.addEventListener("click", clearAll);
 decimalButton.addEventListener("click", inputDecimal);
 backspaceButton.addEventListener("click", backspace);
+
+// Keyboard support. Each key is matched to the same function its button calls.
+const DIGIT_KEYS = "0123456789";
+
+document.addEventListener("keydown", (event) => {
+  // Leave browser shortcuts like Cmd + R and Ctrl + 1 alone.
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+  const key = event.key;
+
+  if (key.length === 1 && DIGIT_KEYS.includes(key)) {
+    inputDigit(key);
+  } else if (key in OPERATOR_SYMBOLS) {
+    chooseOperator(key);
+  } else if (key === "." || key === ",") {
+    // The number pad types a comma as the decimal key on South African keyboard layouts.
+    inputDecimal();
+  } else if (key === "Enter" || key === "=") {
+    pressEquals();
+  } else if (key === "Backspace") {
+    backspace();
+  } else if (key === "Escape") {
+    clearAll();
+  } else {
+    return;
+  }
+
+  // Stops the key from doing its normal job as well. Without this, Enter would also
+  // click whichever button was last clicked with the mouse, and / opens quick find in Firefox.
+  event.preventDefault();
+});
