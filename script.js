@@ -14,7 +14,9 @@ function divide(firstNumber, secondNumber) {
   return firstNumber / secondNumber;
 }
 
-console.log(add(3, 5)); // 8
-console.log(subtract(10, 4)); // 6
-console.log(multiply(6, 7)); // 42
-console.log(divide(20, 4)); // 5
+// A calculation is always a number, an operator and another number. For example 3 + 5.
+// The numbers are kept as strings while they are typed, because typing a digit
+// means adding a character to the end, not doing maths.
+let firstNumber = "";
+let operator = null;
+let secondNumber = "";
