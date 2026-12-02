@@ -39,8 +39,20 @@ function operate(operator, firstNumber, secondNumber) {
 
 const MAX_DIGITS = 12;
 
+// The symbols shown on screen for each operator.
+const OPERATOR_SYMBOLS = {
+  "+": "+",
+  "-": "−",
+  "*": "×",
+  "/": "÷",
+};
+
 const display = document.querySelector("#display");
+const expression = document.querySelector("#expression");
 const digitButtons = document.querySelectorAll("[data-digit]");
+const operatorButtons = document.querySelectorAll("[data-operator]");
+const equalsButton = document.querySelector("#equals");
+const clearButton = document.querySelector("#clear");
 
 // Typing a digit adds a character to the end of the number string.
 // A lone 0 is replaced so the number never starts with extra zeros,
@@ -51,15 +63,54 @@ function appendDigit(currentNumber, digit) {
   return currentNumber + digit;
 }
 
+// Before an operator is chosen the digits belong to the first number.
+// After that they belong to the second.
 function inputDigit(digit) {
-  firstNumber = appendDigit(firstNumber, digit);
+  if (operator === null) {
+    firstNumber = appendDigit(firstNumber, digit);
+  } else {
+    secondNumber = appendDigit(secondNumber, digit);
+  }
   updateDisplay();
 }
 
+function chooseOperator(newOperator) {
+  operator = newOperator;
+  updateDisplay();
+}
+
+// The result becomes the new first number, ready for the next calculation.
+function evaluate() {
+  const result = operate(operator, Number(firstNumber), Number(secondNumber));
+  firstNumber = String(result);
+  operator = null;
+  secondNumber = "";
+  updateDisplay();
+}
+
+function clearAll() {
+  firstNumber = "";
+  operator = null;
+  secondNumber = "";
+  updateDisplay();
+}
+
+// The big line shows the number being typed. The small line above it shows
+// the first number and the operator once an operator has been chosen.
 function updateDisplay() {
-  display.textContent = firstNumber === "" ? "0" : firstNumber;
+  const currentNumber = secondNumber !== "" ? secondNumber : firstNumber;
+  display.textContent = currentNumber === "" ? "0" : currentNumber;
+  expression.textContent =
+    operator === null ? "" : `${firstNumber} ${OPERATOR_SYMBOLS[operator]}`;
 }
 
 digitButtons.forEach((button) => {
   button.addEventListener("click", () => inputDigit(button.dataset.digit));
 });
+
+operatorButtons.forEach((button) => {
+  button.addEventListener("click", () => chooseOperator(button.dataset.operator));
+});
+
+equalsButton.addEventListener("click", evaluate);
+clearButton.addEventListener("click", clearAll);
