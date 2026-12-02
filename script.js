@@ -61,6 +61,7 @@ const operatorButtons = document.querySelectorAll("[data-operator]");
 const equalsButton = document.querySelector("#equals");
 const clearButton = document.querySelector("#clear");
 const decimalButton = document.querySelector("#decimal");
+const backspaceButton = document.querySelector("#backspace");
 
 // Typing a digit adds a character to the end of the number string.
 // A lone 0 is replaced so the number never starts with extra zeros,
@@ -103,6 +104,19 @@ function inputDecimal() {
     firstNumber = appendDecimal(firstNumber);
   } else {
     secondNumber = appendDecimal(secondNumber);
+  }
+  updateDisplay();
+}
+
+// Backspace removes the last character of the number being typed.
+// A finished result is not something the user typed, so it is left alone.
+function backspace() {
+  if (resultShown) return;
+
+  if (operator === null) {
+    firstNumber = firstNumber.slice(0, -1);
+  } else {
+    secondNumber = secondNumber.slice(0, -1);
   }
   updateDisplay();
 }
@@ -213,3 +227,4 @@ operatorButtons.forEach((button) => {
 equalsButton.addEventListener("click", pressEquals);
 clearButton.addEventListener("click", clearAll);
 decimalButton.addEventListener("click", inputDecimal);
+backspaceButton.addEventListener("click", backspace);
