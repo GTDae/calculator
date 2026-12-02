@@ -60,6 +60,7 @@ const digitButtons = document.querySelectorAll("[data-digit]");
 const operatorButtons = document.querySelectorAll("[data-operator]");
 const equalsButton = document.querySelector("#equals");
 const clearButton = document.querySelector("#clear");
+const decimalButton = document.querySelector("#decimal");
 
 // Typing a digit adds a character to the end of the number string.
 // A lone 0 is replaced so the number never starts with extra zeros,
@@ -86,6 +87,26 @@ function inputDigit(digit) {
   updateDisplay();
 }
 
+// A number can hold one decimal point. A point typed first becomes 0. so the number stays readable.
+function appendDecimal(currentNumber) {
+  if (currentNumber.includes(".")) return currentNumber;
+  return currentNumber === "" ? "0." : currentNumber + ".";
+}
+
+function inputDecimal() {
+  if (resultShown) {
+    firstNumber = "";
+    resultShown = false;
+  }
+
+  if (operator === null) {
+    firstNumber = appendDecimal(firstNumber);
+  } else {
+    secondNumber = appendDecimal(secondNumber);
+  }
+  updateDisplay();
+}
+
 // Only one pair of numbers is ever evaluated at a time.
 // If a full pair is already waiting, it is worked out first and the result
 // becomes the first number of the next calculation. So 12 + 7 - 1 runs as 19 - 1.
@@ -93,6 +114,10 @@ function inputDigit(digit) {
 function chooseOperator(newOperator) {
   if (firstNumber === "") {
     firstNumber = "0";
+  }
+  // A number left ending in a point, like 5. is tidied to 5 before it moves up to the expression line.
+  if (firstNumber.endsWith(".")) {
+    firstNumber = firstNumber.slice(0, -1);
   }
   if (operator !== null && secondNumber !== "") {
     const hasResult = evaluate();
@@ -168,6 +193,11 @@ function updateDisplay() {
   display.textContent = currentNumber === "" ? "0" : currentNumber;
   expression.textContent =
     operator === null ? "" : `${firstNumber} ${OPERATOR_SYMBOLS[operator]}`;
+
+  // The point button switches off while the number being typed already has one.
+  // After a result it stays on, because the next press starts a new number.
+  const numberBeingTyped = operator === null ? firstNumber : secondNumber;
+  decimalButton.disabled = !resultShown && numberBeingTyped.includes(".");
 }
 
 digitButtons.forEach((button) => {
@@ -180,3 +210,4 @@ operatorButtons.forEach((button) => {
 
 equalsButton.addEventListener("click", pressEquals);
 clearButton.addEventListener("click", clearAll);
+decimalButton.addEventListener("click", inputDecimal);
