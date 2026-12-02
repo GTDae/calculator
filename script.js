@@ -74,7 +74,17 @@ function inputDigit(digit) {
   updateDisplay();
 }
 
+// Only one pair of numbers is ever evaluated at a time.
+// If a full pair is already waiting, it is worked out first and the result
+// becomes the first number of the next calculation. So 12 + 7 - 1 runs as 19 - 1.
+// With no second number yet, a new operator only replaces the old one.
 function chooseOperator(newOperator) {
+  if (firstNumber === "") {
+    firstNumber = "0";
+  }
+  if (operator !== null && secondNumber !== "") {
+    evaluate();
+  }
   operator = newOperator;
   updateDisplay();
 }
