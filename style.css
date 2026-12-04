@@ -19,6 +19,16 @@ body {
   color: #e8ecf1;
 }
 
+/* The page content sits in a main landmark, so screen reader users can jump
+   straight to it. It repeats the body's column layout so nothing moves. */
+main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
 h1 {
   margin: 0;
 }
@@ -108,7 +118,8 @@ button:disabled {
 }
 
 .function {
-  background-color: #6b7686;
+  /* Was #6b7686, which gave the AC label a contrast of only 3.88 to 1. */
+  background-color: #596373;
 }
 
 .operator {
